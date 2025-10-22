@@ -1,0 +1,7 @@
+# Should I Deploy? MCP Server
+
+bin/
+obj/
+.vs/
+*.user
+*.suo

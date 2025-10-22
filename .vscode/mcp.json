@@ -1,0 +1,14 @@
+{
+	"servers": {
+		"my-mcp-server-39319464": {
+            "command": "dotnet",
+                "args": [
+                    "run",
+                    "--project",
+                    "\\MCPshouldideploy\\ShouldIDeployMCP.csproj",
+                    "--no-build"
+                ]
+		}
+	},
+	"inputs": []
+}
