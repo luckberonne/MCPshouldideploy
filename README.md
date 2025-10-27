@@ -10,6 +10,7 @@ Este servidor MCP proporciona una herramienta simple pero poderosa:
 - Evalúa la fecha y hora actual para determinar si deberías hacer deploy
 - Soporta personalización de zona horaria (por defecto: UTC)
 - Puede verificar fechas específicas
+- **NUEVO**: Puede verificar horas específicas
 - Retorna mensajes humorísticos en español sobre si deberías hacer deploy
 - **100% offline** - No requiere conexión a internet, toda la lógica está implementada localmente
 
@@ -131,11 +132,23 @@ Obtiene consejo de deployment para la zona horaria `America/Argentina/Buenos_Air
 
 Usa la herramienta `GetDeploymentAdvice` con una fecha específica.
 
+### Ejemplo 4: Hora Específica
+
+> "¿Debería hacer deploy hoy a las 18:30?"
+
+Usa la herramienta `GetDeploymentAdvice` con una hora específica.
+
+### Ejemplo 5: Fecha y Hora Específicas
+
+> "¿Era un buen momento para hacer deploy el 2024-10-25 a las 17:00 en Buenos Aires?"
+
+Usa la herramienta `GetDeploymentAdvice` con fecha, hora y zona horaria específicas.
+
 ## 🛠️ Herramientas Disponibles
 
 | Nombre | Descripción | Parámetros |
 |--------|-------------|------------|
-| `GetDeploymentAdvice` | Obtén consejos graciosos sobre si deberías hacer deploy | `timezone` (opcional), `date` (opcional, YYYY-MM-DD) |
+| `GetDeploymentAdvice` | Obtén consejos graciosos sobre si deberías hacer deploy | `timezone` (opcional), `date` (opcional, YYYY-MM-DD), `time` (opcional, HH:mm) |
 
 ## 🎭 Ejemplo de Salida
 

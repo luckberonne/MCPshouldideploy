@@ -8,7 +8,7 @@ public static class DeploymentLogic
     /// <summary>
     /// Obtiene la fecha y hora en la zona horaria especificada
     /// </summary>
-    public static DateTime GetDateInTimezone(string? timezone, string? customDate)
+    public static DateTime GetDateInTimezone(string? timezone, string? customDate, string? customTime)
     {
         try
         {
@@ -34,10 +34,22 @@ public static class DeploymentLogic
             if (!string.IsNullOrWhiteSpace(customDate) && DateTime.TryParse(customDate, out var parsed))
             {
                 dateTime = DateTime.SpecifyKind(parsed, DateTimeKind.Unspecified);
+                
+                // Si se proporciona una hora específica, aplicarla
+                if (!string.IsNullOrWhiteSpace(customTime) && TimeSpan.TryParse(customTime, out var timeSpan))
+                {
+                    dateTime = dateTime.Date.Add(timeSpan);
+                }
             }
             else
             {
                 dateTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz);
+                
+                // Si se proporciona solo una hora específica para hoy, aplicarla
+                if (!string.IsNullOrWhiteSpace(customTime) && TimeSpan.TryParse(customTime, out var timeSpan))
+                {
+                    dateTime = dateTime.Date.Add(timeSpan);
+                }
             }
 
             return dateTime;

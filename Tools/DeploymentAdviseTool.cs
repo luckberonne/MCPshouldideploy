@@ -23,11 +23,13 @@ public static class DeploymentAdviseTool
         [Description("Zona horaria a usar (ej: 'UTC', 'America/Argentina/Buenos_Aires', 'Europe/Madrid'). Por defecto es UTC.")] 
         string? timezone = null,
         [Description("Fecha a verificar en formato YYYY-MM-DD. Por defecto es hoy.")] 
-        string? date = null)
+        string? date = null,
+        [Description("Hora específica a verificar en formato HH:mm (24 horas). Por defecto es la hora actual.")] 
+        string? time = null)
     {
         try
         {
-            var fecha = DeploymentLogic.GetDateInTimezone(timezone, date);
+            var fecha = DeploymentLogic.GetDateInTimezone(timezone, date, time);
             var razones = DeploymentLogic.ObtenerRazonesSegunFecha(fecha);
             var mensaje = ObtenerMensajeAleatorio(razones);
             var deberiaDeployar = DeploymentLogic.DeberiaDeployar(fecha);
